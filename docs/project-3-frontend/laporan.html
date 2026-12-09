@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laporan &amp; Analisis — CampusWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="lp app">
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <!-- Sidebar aplikasi -->
+    <aside class="app-side" aria-label="Navigasi aplikasi">
+        <a class="app-side__brand" href="index.html">
+            <span class="lp-brand__mark" aria-hidden="true">CW</span>
+            <span>Campus<span class="app-side__light">Waste</span></span>
+        </a>
+        <nav class="app-nav" aria-label="Menu utama">
+            <p class="app-nav__label">Menu utama</p>
+            <ul>
+                <li><a href="dashboard.html"><span class="ico" aria-hidden="true">dashboard</span>Dashboard</a></li>
+                <li><a href="pengumpulan.html"><span class="ico" aria-hidden="true">local_shipping</span>Pengumpulan</a></li>
+                <li><a href="pemilahan.html"><span class="ico" aria-hidden="true">scale</span>Pemilahan</a></li>
+                <li><a href="transaksi.html"><span class="ico" aria-hidden="true">receipt_long</span>Transaksi</a></li>
+                <li><a href="master-data.html"><span class="ico" aria-hidden="true">category</span>Kategori Sampah</a></li>
+                <li><a href="laporan.html" aria-current="page"><span class="ico" aria-hidden="true">monitoring</span>Laporan</a></li>
+            </ul>
+        </nav>
+        <p class="app-side__status"><span class="app-side__dot" aria-hidden="true"></span>Sistem operasional<br><small>Data simulasi 4–10 Nov 2026</small></p>
+    </aside>
+
+    <div class="app-body">
+        <!-- Top bar -->
+        <header class="app-top">
+            <div>
+                <p class="app-top__crumb">Campus Waste Management</p>
+                <p class="app-top__title">Laporan</p>
+            </div>
+            <div class="app-user">
+                <span class="app-user__avatar" aria-hidden="true">ML</span>
+                <span class="app-user__name">Manajer Lingkungan</span>
+                <a class="app-user__out" href="login.html#keluar">Keluar</a>
+            </div>
+        </header>
+
+    <main class="app-main" id="konten">
+        <div class="app-stack">
+            <header class="page-header">
+                <p class="app-eyebrow">Indikator kinerja</p>
+                <h1>Laporan &amp; Analisis</h1>
+                <p>Periode <time datetime="2026-11-04">4</time>–<time datetime="2026-11-10">10 Nov 2026</time> · semua sumber · disusun untuk Manajer Lingkungan dan Auditor</p>
+            </header>
+
+            <section class="card" aria-labelledby="judul-filter">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Periode laporan</p>
+                        <h2 id="judul-filter">Filter Laporan</h2>
+                    </div>
+                    <span class="app-chip app-tone--green ico" aria-hidden="true">tune</span>
+                </header>
+                <form class="form" method="get" action="laporan.html">
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="dari">Dari tanggal</label>
+                            <input type="date" id="dari" name="dari" value="2026-11-04" required>
+                        </div>
+                        <div class="field">
+                            <label for="sampai">Sampai tanggal</label>
+                            <input type="date" id="sampai" name="sampai" value="2026-11-10" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="sumber">Sumber</label>
+                        <select id="sumber" name="sumber">
+                            <option value="">Semua sumber</option>
+                            <option value="SRC-FRI-01">Fakultas Rekayasa Industri</option>
+                            <option value="SRC-ASR-01">Asrama Putra Telkom University</option>
+                            <option value="SRC-KTN-01">Kantin Open Library</option>
+                        </select>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn--primary" type="submit">Tampilkan</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="split">
+                <section class="card" aria-labelledby="judul-ranking-residu">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Asal timbulan</p>
+                            <h2 id="judul-ranking-residu">Ranking Residu per Sumber</h2>
+                        </div>
+                        <span class="app-chip app-tone--orange ico" aria-hidden="true">delete</span>
+                    </header>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Residu = material Lainnya + bagian yang ditolak saat pemilahan</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="num">#</th>
+                                    <th scope="col">Sumber</th>
+                                    <th scope="col" class="num">Total (kg)</th>
+                                    <th scope="col" class="num">Residu (kg)</th>
+                                    <th scope="col">Residual rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="row--alert">
+                                    <td class="num">1</td>
+                                    <th scope="row">Asrama Putra Telkom University</th>
+                                    <td class="num">310,0</td>
+                                    <td class="num">118,3</td>
+                                    <td><meter min="0" max="100" low="25" high="30" optimum="0" value="38.2">38,2%</meter> 38,2% · <span class="badge badge--bad">alert</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="num">2</td>
+                                    <th scope="row">Kantin Open Library</th>
+                                    <td class="num">350,0</td>
+                                    <td class="num">101,2</td>
+                                    <td><meter min="0" max="100" low="25" high="30" optimum="0" value="28.9">28,9%</meter> 28,9% · <span class="badge badge--warn">waspada</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="num">3</td>
+                                    <th scope="row">Fakultas Rekayasa Industri</th>
+                                    <td class="num">220,0</td>
+                                    <td class="num">64,9</td>
+                                    <td><meter min="0" max="100" low="25" high="30" optimum="0" value="29.5">29,5%</meter> 29,5% · <span class="badge badge--warn">waspada</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr><td></td><th scope="row">Total kampus</th><td class="num">880,0</td><td class="num">284,5</td><td>32,3%</td></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card" aria-labelledby="judul-ranking-nilai">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Pendapatan</p>
+                            <h2 id="judul-ranking-nilai">Ranking Circular Value per Material</h2>
+                        </div>
+                        <span class="app-chip app-tone--green ico" aria-hidden="true">payments</span>
+                    </header>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Circular value = berat terpilah × harga acuan (asumsi)</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="num">#</th>
+                                    <th scope="col">Material</th>
+                                    <th scope="col" class="num">Terpilah (kg)</th>
+                                    <th scope="col" class="num">Rp/kg</th>
+                                    <th scope="col" class="num">Circular value (Rp)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="num">1</td><th scope="row">Plastik</th><td class="num">147,0</td><td class="num">3.500</td><td class="num">514.500</td></tr>
+                                <tr><td class="num">2</td><th scope="row">Logam</th><td class="num">31,3</td><td class="num">10.000</td><td class="num">313.500</td></tr>
+                                <tr><td class="num">3</td><th scope="row">Kertas</th><td class="num">112,0</td><td class="num">1.500</td><td class="num">168.000</td></tr>
+                                <tr><td class="num">4</td><th scope="row">Organik</th><td class="num">289,0</td><td class="num">300</td><td class="num">86.700</td></tr>
+                                <tr><td class="num">5</td><th scope="row">Kaca</th><td class="num">16,2</td><td class="num">500</td><td class="num">8.100</td></tr>
+                                <tr><td class="num">6</td><th scope="row">Lainnya (residu)</th><td class="num">0</td><td class="num">—</td><td class="num">0</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr><td></td><th scope="row">Total</th><td class="num">595,5</td><td></td><td class="num">1.090.800</td></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="legend">Logam punya nilai per kg tertinggi, tetapi volumenya kecil (33 kg), sehingga plastik unggul secara total.</p>
+                </section>
+            </div>
+
+            <section class="card" aria-labelledby="judul-kesimpulan">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Rekomendasi</p>
+                        <h2 id="judul-kesimpulan">Kesimpulan &amp; Rekomendasi</h2>
+                    </div>
+                    <span class="app-chip app-tone--violet ico" aria-hidden="true">lightbulb</span>
+                </header>
+                <ol>
+                    <li>Prioritaskan edukasi pemilahan di <strong>Asrama Putra</strong>: residual rate 38,2% melebihi ambang 30%, terutama dari 68 kg sampah tak terpilah.</li>
+                    <li>Fokuskan pemilahan dan penjualan pada <strong>plastik</strong>: circular value Rp514.500 (47,2% dari total). Menurunkan residu plastik di TPS Selatan dari 30% akan langsung menaikkan nilai ini.</li>
+                    <li>Diversion rate kampus 67,7%; Kantin dan Fakultas sudah mendekati ambang residu (28,9% dan 29,5%), jadi perlu dipantau mingguan.</li>
+                </ol>
+            </section>
+
+            <p class="alert alert--info no-print"><strong>Versi cetak:</strong> tekan Ctrl+P. Navigasi dan form filter otomatis disembunyikan.</p>
+            <p class="print-only small">Dicetak dari Campus Waste &amp; Circular Economy Management System — data dummy 4–10 Nov 2026 (asumsi simulasi).</p>
+        </div>
+    </main>
+
+        <footer class="app-foot">
+            <p>CampusWaste — Kelompok 4 · Prototipe statis Progress III · Data dummy 4–10 Nov 2026 (asumsi simulasi)</p>
+        </footer>
+    </div>
+</body>
+</html>

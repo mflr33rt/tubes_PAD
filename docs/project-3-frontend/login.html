@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk — CampusWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="lp auth-page">
+    <a class="skip-link" href="#form-masuk">Lewati ke form masuk</a>
+
+    <main class="auth" id="konten">
+        <!-- Panel kiri: identitas sistem -->
+        <aside class="auth-hero" aria-label="Tentang CampusWaste">
+            <a class="auth-brand" href="index.html">
+                <span class="lp-brand__mark" aria-hidden="true">CW</span>
+                <span>CampusWaste</span>
+            </a>
+
+            <div class="auth-hero__body">
+                <p class="auth-eyebrow">Campus Waste Management</p>
+                <p class="auth-hero__title">Operasional kampus yang lebih sirkular.</p>
+                <p class="auth-hero__lead">Kelola pengumpulan, pemilahan, dan pemulihan nilai sampah dari satu sistem.</p>
+            </div>
+
+            <div class="auth-art" aria-hidden="true">
+                <span class="auth-art__leaf auth-art__leaf--a"></span>
+                <span class="auth-art__leaf auth-art__leaf--b"></span>
+                <span class="auth-art__leaf auth-art__leaf--c"></span>
+                <span class="auth-art__core"><span class="ico">recycling</span></span>
+            </div>
+
+            <p class="auth-hero__foot"><span class="app-side__dot" aria-hidden="true"></span>Satu langkah kecil untuk lingkungan kampus yang lebih baik.</p>
+        </aside>
+
+        <!-- Panel kanan: form masuk -->
+        <section class="auth-panel" aria-labelledby="judul-masuk">
+            <div class="auth-panel__top">
+                <p>Portal operasional</p>
+                <p class="auth-secure"><span class="auth-secure__dot" aria-hidden="true"></span>Akses aman</p>
+            </div>
+
+            <div class="auth-panel__body">
+                <p class="auth-eyebrow auth-eyebrow--dark">Selamat datang kembali</p>
+                <h1 id="judul-masuk">Masuk ke akun Anda</h1>
+                <p class="auth-lead">Gunakan akun terdaftar untuk membuka dashboard dan fitur sesuai peran Anda.</p>
+
+                <!-- Hanya tampil saat datang dari tautan "Keluar" (login.html#keluar), lewat :target -->
+                <p class="auth-alert" id="keluar" role="status">Anda berhasil keluar.</p>
+
+                <form class="form auth-form" id="form-masuk" method="get" action="dashboard.html">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Masukkan username"
+                               autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password"
+                               autocomplete="current-password" required>
+                    </div>
+                    <button class="lp-btn lp-btn--primary auth-submit" type="submit">Masuk ke dashboard <span class="ico" aria-hidden="true">arrow_forward</span></button>
+                </form>
+
+                <details class="auth-demo">
+                    <summary>Akun demo untuk mencoba sistem</summary>
+                    <div class="auth-demo__body">
+                        <p>Ini prototipe statis: username dan password apa pun yang diisi akan membuka dashboard.</p>
+                        <p>Contoh isian: username <strong>admin</strong> · password <strong>kampus123</strong>.</p>
+                        <p>Verifikasi akun dan pembatasan menu per peran aktif di Project IV.</p>
+                    </div>
+                </details>
+
+                <p class="auth-back"><a href="index.html">← Kembali ke beranda</a></p>
+            </div>
+
+            <footer class="auth-panel__foot">
+                <p>Campus Waste Management <span aria-hidden="true">·</span> Sistem pengelolaan sampah kampus</p>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

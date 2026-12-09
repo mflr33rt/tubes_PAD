@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pemilahan &amp; Status Proses — CampusWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="lp app">
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <!-- Sidebar aplikasi -->
+    <aside class="app-side" aria-label="Navigasi aplikasi">
+        <a class="app-side__brand" href="index.html">
+            <span class="lp-brand__mark" aria-hidden="true">CW</span>
+            <span>Campus<span class="app-side__light">Waste</span></span>
+        </a>
+        <nav class="app-nav" aria-label="Menu utama">
+            <p class="app-nav__label">Menu utama</p>
+            <ul>
+                <li><a href="dashboard.html"><span class="ico" aria-hidden="true">dashboard</span>Dashboard</a></li>
+                <li><a href="pengumpulan.html"><span class="ico" aria-hidden="true">local_shipping</span>Pengumpulan</a></li>
+                <li><a href="pemilahan.html" aria-current="page"><span class="ico" aria-hidden="true">scale</span>Pemilahan</a></li>
+                <li><a href="transaksi.html"><span class="ico" aria-hidden="true">receipt_long</span>Transaksi</a></li>
+                <li><a href="master-data.html"><span class="ico" aria-hidden="true">category</span>Kategori Sampah</a></li>
+                <li><a href="laporan.html"><span class="ico" aria-hidden="true">monitoring</span>Laporan</a></li>
+            </ul>
+        </nav>
+        <p class="app-side__status"><span class="app-side__dot" aria-hidden="true"></span>Sistem operasional<br><small>Data simulasi 4–10 Nov 2026</small></p>
+    </aside>
+
+    <div class="app-body">
+        <!-- Top bar -->
+        <header class="app-top">
+            <div>
+                <p class="app-top__crumb">Campus Waste Management</p>
+                <p class="app-top__title">Pemilahan</p>
+            </div>
+            <div class="app-user">
+                <span class="app-user__avatar" aria-hidden="true">PP</span>
+                <span class="app-user__name">Petugas Pemilah</span>
+                <a class="app-user__out" href="login.html#keluar">Keluar</a>
+            </div>
+        </header>
+
+    <main class="app-main" id="konten">
+        <div class="app-stack">
+            <header class="page-header">
+                <p class="app-eyebrow">Proses pemilahan</p>
+                <h1>Pemilahan &amp; Status Proses</h1>
+                <p>Catat berat terpilah dan residu tiap batch di TPS, lalu pantau statusnya sampai daur ulang.</p>
+            </header>
+
+            <section class="card" aria-labelledby="judul-alur">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Status batch</p>
+                        <h2 id="judul-alur">Alur Status Proses</h2>
+                    </div>
+                    <span class="app-chip app-tone--blue ico" aria-hidden="true">route</span>
+                </header>
+                <ol class="steps">
+                    <li>Diterima di TPS</li>
+                    <li>Dipilah</li>
+                    <li>Dikirim ke vendor</li>
+                    <li>Didaur ulang / dikompos</li>
+                    <li>Residu ke TPA</li>
+                </ol>
+            </section>
+
+            <div class="split split--form">
+                <section class="card" aria-labelledby="judul-form">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Input pemilahan</p>
+                            <h2 id="judul-form">Catat Batch Pemilahan</h2>
+                        </div>
+                        <span class="app-chip app-tone--blue ico" aria-hidden="true">scale</span>
+                    </header>
+                    <form class="form" method="get" action="pemilahan.html">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="tps">TPS</label>
+                                <select id="tps" name="tps" required>
+                                    <option value="">Pilih TPS…</option>
+                                    <option value="TPS-SLT-01">TPS Selatan — muatan 250 kg</option>
+                                    <option value="TPS-KTN-01">TPS Kantin — muatan 180 kg</option>
+                                    <option value="TPS-UTR-01">TPS Utara — muatan 120 kg</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="material">Jenis material</label>
+                                <select id="material" name="material" required>
+                                    <option value="">Pilih…</option>
+                                    <option value="ORGANIC">Organik</option>
+                                    <option value="PLASTIC">Plastik</option>
+                                    <option value="PAPER">Kertas</option>
+                                    <option value="METAL">Logam</option>
+                                    <option value="GLASS">Kaca</option>
+                                </select>
+                            </div>
+                        </div>
+                        <fieldset>
+                            <legend>Hasil pemilahan</legend>
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="terpilah">Berat terpilah (kg)</label>
+                                    <input type="number" id="terpilah" name="terpilah" min="0" step="0.1" inputmode="decimal" required>
+                                </div>
+                                <div class="field">
+                                    <label for="residu">Residu ditolak (kg)</label>
+                                    <input type="number" id="residu" name="residu" min="0" step="0.1" inputmode="decimal"
+                                           aria-describedby="residu-hint" required>
+                                    <span class="field__hint" id="residu-hint">Alert bila residu &gt; 30% dari total input.</span>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="status">Status</label>
+                                <select id="status" name="status">
+                                    <option value="DIPILAH">Dipilah</option>
+                                    <option value="DIKIRIM">Dikirim ke vendor</option>
+                                    <option value="DIDAUR_ULANG">Didaur ulang / dikompos</option>
+                                    <option value="RESIDU_TPA">Residu ke TPA</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="tanggal">Tanggal</label>
+                                <input type="date" id="tanggal" name="tanggal" value="2026-11-10">
+                            </div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn btn--primary" type="submit">Simpan batch</button>
+                            <button class="btn" type="reset">Reset</button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="card" aria-labelledby="judul-alert">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Peringatan</p>
+                            <h2 id="judul-alert">Residual Alert</h2>
+                        </div>
+                        <span class="app-pill">Residu ÷ (terpilah + residu) &gt; 30%</span>
+                    </header>
+                    <p class="alert alert--bad"><strong>PML-0908 · Kaca, TPS Selatan</strong><br>Residu 4,8 dari 12,0 kg (40,0%). Kaca pecah tercampur sampah lain.</p>
+                    <p class="alert alert--bad"><strong>PML-0906 · Plastik, TPS Selatan</strong><br>Residu 7,0 dari 21,0 kg (33,3%). Plastik kotor sisa makanan.</p>
+                    <p class="small muted">Kedua batch berasal dari TPS Selatan yang menampung sampah Asrama Putra, sumber dengan residual rate tertinggi.</p>
+                </aside>
+            </div>
+
+            <section class="card" aria-labelledby="judul-batch">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Riwayat</p>
+                        <h2 id="judul-batch">Batch Pemilahan</h2>
+                    </div>
+                    <span class="app-pill">6 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>Batch terbaru di atas; baris merah = residual alert</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">TPS</th>
+                                <th scope="col">Material</th>
+                                <th scope="col" class="num">Terpilah (kg)</th>
+                                <th scope="col" class="num">Residu (kg)</th>
+                                <th scope="col" class="num">Recovery rate</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">PML-0911</th><td><time datetime="2026-11-10">10/11</time></td><td>TPS Selatan</td><td>Plastik</td><td class="num">49,0</td><td class="num">21,0</td><td class="num">70,0%</td><td><span class="badge badge--info">Dikirim ke vendor</span></td></tr>
+                            <tr><th scope="row">PML-0910</th><td><time datetime="2026-11-10">10/11</time></td><td>TPS Kantin</td><td>Organik</td><td class="num">59,5</td><td class="num">10,5</td><td class="num">85,0%</td><td><span class="badge badge--ok">Dikompos</span></td></tr>
+                            <tr><th scope="row">PML-0909</th><td><time datetime="2026-11-09">09/11</time></td><td>TPS Utara</td><td>Kertas</td><td class="num">36,0</td><td class="num">9,0</td><td class="num">80,0%</td><td><span class="badge badge--warn">Dipilah</span></td></tr>
+                            <tr class="row--alert"><th scope="row">PML-0908</th><td><time datetime="2026-11-09">09/11</time></td><td>TPS Selatan</td><td>Kaca</td><td class="num">7,2</td><td class="num">4,8</td><td class="num">60,0%</td><td><span class="badge badge--bad">Residu ke TPA · alert</span></td></tr>
+                            <tr><th scope="row">PML-0907</th><td><time datetime="2026-11-08">08/11</time></td><td>TPS Kantin</td><td>Logam</td><td class="num">9,5</td><td class="num">0,5</td><td class="num">95,0%</td><td><span class="badge badge--info">Dikirim ke vendor</span></td></tr>
+                            <tr class="row--alert"><th scope="row">PML-0906</th><td><time datetime="2026-11-08">08/11</time></td><td>TPS Selatan</td><td>Plastik</td><td class="num">14,0</td><td class="num">7,0</td><td class="num">66,7%</td><td><span class="badge badge--bad">Dipilah · alert</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+        <footer class="app-foot">
+            <p>CampusWaste — Kelompok 4 · Prototipe statis Progress III · Data dummy 4–10 Nov 2026 (asumsi simulasi)</p>
+        </footer>
+    </div>
+</body>
+</html>
