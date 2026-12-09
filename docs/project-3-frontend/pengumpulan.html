@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pengumpulan &amp; Scan QR — CampusWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="lp app">
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <!-- Sidebar aplikasi -->
+    <aside class="app-side" aria-label="Navigasi aplikasi">
+        <a class="app-side__brand" href="index.html">
+            <span class="lp-brand__mark" aria-hidden="true">CW</span>
+            <span>Campus<span class="app-side__light">Waste</span></span>
+        </a>
+        <nav class="app-nav" aria-label="Menu utama">
+            <p class="app-nav__label">Menu utama</p>
+            <ul>
+                <li><a href="dashboard.html"><span class="ico" aria-hidden="true">dashboard</span>Dashboard</a></li>
+                <li><a href="pengumpulan.html" aria-current="page"><span class="ico" aria-hidden="true">local_shipping</span>Pengumpulan</a></li>
+                <li><a href="pemilahan.html"><span class="ico" aria-hidden="true">scale</span>Pemilahan</a></li>
+                <li><a href="transaksi.html"><span class="ico" aria-hidden="true">receipt_long</span>Transaksi</a></li>
+                <li><a href="master-data.html"><span class="ico" aria-hidden="true">category</span>Kategori Sampah</a></li>
+                <li><a href="laporan.html"><span class="ico" aria-hidden="true">monitoring</span>Laporan</a></li>
+            </ul>
+        </nav>
+        <p class="app-side__status"><span class="app-side__dot" aria-hidden="true"></span>Sistem operasional<br><small>Data simulasi 4–10 Nov 2026</small></p>
+    </aside>
+
+    <div class="app-body">
+        <!-- Top bar -->
+        <header class="app-top">
+            <div>
+                <p class="app-top__crumb">Campus Waste Management</p>
+                <p class="app-top__title">Pengumpulan</p>
+            </div>
+            <div class="app-user">
+                <span class="app-user__avatar" aria-hidden="true">PP</span>
+                <span class="app-user__name">Petugas Pengumpul</span>
+                <a class="app-user__out" href="login.html#keluar">Keluar</a>
+            </div>
+        </header>
+
+    <main class="app-main" id="konten">
+        <div class="app-stack">
+            <header class="page-header">
+                <p class="app-eyebrow">Operasional TPS</p>
+                <h1>Pengumpulan &amp; Scan QR</h1>
+                <p>Catat setiap pengangkutan sampah: dari sumber ke TPS (collection) atau dari TPS ke fasilitas (pickup).</p>
+            </header>
+
+            <div class="split split--form">
+                <section class="card" aria-labelledby="judul-form">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Input pengumpulan</p>
+                            <h2 id="judul-form">Catat Pengumpulan</h2>
+                        </div>
+                        <span class="app-chip app-tone--green ico" aria-hidden="true">arrow_downward</span>
+                    </header>
+                    <form class="form" method="get" action="pengumpulan.html">
+                        <fieldset>
+                            <legend>Identifikasi</legend>
+                            <div class="field">
+                                <label for="kode-qr">Kode QR sumber / TPS</label>
+                                <input type="text" id="kode-qr" name="kode_qr" placeholder="SRC-FRI-01"
+                                       pattern="(SRC|TPS)-[A-Z]{3}-[0-9]{2}" aria-describedby="kode-qr-hint" required>
+                                <span class="field__hint" id="kode-qr-hint">Ketik kode di bawah stiker QR, format SRC-XXX-00 atau TPS-XXX-00.</span>
+                            </div>
+                            <div class="field">
+                                <label for="sumber">Sumber sampah</label>
+                                <select id="sumber" name="sumber">
+                                    <option value="">Pilih sumber (khusus collection)…</option>
+                                    <option value="SRC-FRI-01">Fakultas Rekayasa Industri</option>
+                                    <option value="SRC-ASR-01">Asrama Putra Telkom University</option>
+                                    <option value="SRC-KTN-01">Kantin Open Library</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="tps">TPS tujuan / asal</label>
+                                <select id="tps" name="tps" required>
+                                    <option value="">Pilih TPS…</option>
+                                    <option value="TPS-SLT-01">TPS Selatan — sisa 150 kg</option>
+                                    <option value="TPS-KTN-01">TPS Kantin — sisa 120 kg</option>
+                                    <option value="TPS-UTR-01">TPS Utara — sisa 380 kg</option>
+                                    <option value="TPS-BRT-01" disabled>TPS Barat — nonaktif</option>
+                                </select>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Event</legend>
+                            <div class="choice" role="radiogroup" aria-label="Jenis event">
+                                <label><input type="radio" name="event" value="collection" checked> Collection (sumber → TPS)</label>
+                                <label><input type="radio" name="event" value="pickup"> Pickup (TPS → fasilitas)</label>
+                            </div>
+                            <div class="field">
+                                <label for="waktu">Waktu</label>
+                                <input type="datetime-local" id="waktu" name="waktu" value="2026-11-10T14:20" required>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Penimbangan</legend>
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="jenis">Jenis sampah</label>
+                                    <select id="jenis" name="jenis" required>
+                                        <option value="">Pilih…</option>
+                                        <option value="ORGANIC">Organik</option>
+                                        <option value="PLASTIC">Plastik</option>
+                                        <option value="PAPER">Kertas</option>
+                                        <option value="GLASS">Kaca</option>
+                                        <option value="METAL">Logam</option>
+                                        <option value="HAZARDOUS">B3 (Berbahaya)</option>
+                                        <option value="OTHER">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="berat">Berat (kg)</label>
+                                    <input type="number" id="berat" name="berat" min="0.1" max="500" step="0.1"
+                                           inputmode="decimal" aria-describedby="berat-hint" required>
+                                    <span class="field__hint" id="berat-hint">0,1–500 kg per pencatatan.</span>
+                                </div>
+                            </div>
+                            <div class="choice" role="radiogroup" aria-label="Metode penimbangan">
+                                <label><input type="radio" name="metode" value="digital" checked> Timbangan digital</label>
+                                <label><input type="radio" name="metode" value="manual"> Input manual</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="catatan">Catatan</label>
+                            <textarea id="catatan" name="catatan" maxlength="200" placeholder="Opsional, maks. 200 karakter"></textarea>
+                        </div>
+
+                        <div class="btn-row">
+                            <button class="btn btn--primary" type="submit">Simpan pengumpulan</button>
+                            <button class="btn" type="reset">Reset</button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="card" aria-labelledby="judul-log">
+                    <header class="app-card__head">
+                        <div>
+                            <p class="lp-eyebrow lp-eyebrow--plain">Pemindaian QR</p>
+                            <h2 id="judul-log">Log Status</h2>
+                        </div>
+                        <span class="app-pill">Termasuk yang ditolak</span>
+                    </header>
+                    <figure class="small">
+                        <img src="assets/img/qr-contoh.svg" alt="Contoh stiker QR pada tempat sampah" width="96" height="96">
+                        <figcaption class="muted">Kode tercetak di bawah QR, mis. SRC-ASR-01.</figcaption>
+                    </figure>
+                    <ol class="log">
+                        <li><time datetime="2026-11-10T14:20">10 Nov, 14.20</time><span class="badge badge--ok">Berhasil</span> #162 Plastik 12,5 kg SRC-ASR-01 → TPS Selatan (utilisasi 62,5%)</li>
+                        <li><time datetime="2026-11-10T13:12">10 Nov, 13.12</time><span class="badge badge--bad">Ditolak</span> Kode QR SRC-ASR-1 tidak sesuai format</li>
+                        <li><time datetime="2026-11-10T13:05">10 Nov, 13.05</time><span class="badge badge--ok">Berhasil</span> #161 Organik 26,0 kg SRC-KTN-01 → TPS Kantin</li>
+                        <li><time datetime="2026-11-10T11:40">10 Nov, 11.40</time><span class="badge badge--ok">Berhasil</span> #160 Pickup Kertas 40,0 kg TPS Utara → PT Daur Ulang Bandung</li>
+                        <li><time datetime="2026-11-10T10:30">10 Nov, 10.30</time><span class="badge badge--bad">Ditolak</span> Berat 0 kg, harus lebih dari 0 kg</li>
+                    </ol>
+                </aside>
+            </div>
+
+            <section class="card" aria-labelledby="judul-riwayat">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Riwayat</p>
+                        <h2 id="judul-riwayat">Riwayat Pengumpulan</h2>
+                    </div>
+                    <span class="app-pill">6 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>Pencatatan terbaru di atas</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Waktu</th>
+                                <th scope="col">Event</th>
+                                <th scope="col">Sumber</th>
+                                <th scope="col">TPS</th>
+                                <th scope="col">Jenis</th>
+                                <th scope="col" class="num">Berat (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">#162</th><td><time datetime="2026-11-10T14:20">10/11 14.20</time></td><td>Collection</td><td>Asrama Putra</td><td>TPS Selatan</td><td>Plastik</td><td class="num">12,5</td></tr>
+                            <tr><th scope="row">#161</th><td><time datetime="2026-11-10T13:05">10/11 13.05</time></td><td>Collection</td><td>Kantin Open Library</td><td>TPS Kantin</td><td>Organik</td><td class="num">26,0</td></tr>
+                            <tr><th scope="row">#160</th><td><time datetime="2026-11-10T11:40">10/11 11.40</time></td><td>Pickup</td><td>—</td><td>TPS Utara</td><td>Kertas</td><td class="num">40,0</td></tr>
+                            <tr><th scope="row">#159</th><td><time datetime="2026-11-10T10:15">10/11 10.15</time></td><td>Collection</td><td>Fakultas Rekayasa Industri</td><td>TPS Utara</td><td>Kertas</td><td class="num">14,0</td></tr>
+                            <tr><th scope="row">#158</th><td><time datetime="2026-11-10T09:30">10/11 09.30</time></td><td>Collection</td><td>Asrama Putra</td><td>TPS Selatan</td><td>Lainnya</td><td class="num">9,5</td></tr>
+                            <tr><th scope="row">#157</th><td><time datetime="2026-11-09T16:10">09/11 16.10</time></td><td>Collection</td><td>Kantin Open Library</td><td>TPS Kantin</td><td>Plastik</td><td class="num">11,0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+        <footer class="app-foot">
+            <p>CampusWaste — Kelompok 4 · Prototipe statis Progress III · Data dummy 4–10 Nov 2026 (asumsi simulasi)</p>
+        </footer>
+    </div>
+</body>
+</html>

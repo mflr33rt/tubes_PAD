@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Master Data — CampusWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&amp;display=block">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="lp app">
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <!-- Sidebar aplikasi -->
+    <aside class="app-side" aria-label="Navigasi aplikasi">
+        <a class="app-side__brand" href="index.html">
+            <span class="lp-brand__mark" aria-hidden="true">CW</span>
+            <span>Campus<span class="app-side__light">Waste</span></span>
+        </a>
+        <nav class="app-nav" aria-label="Menu utama">
+            <p class="app-nav__label">Menu utama</p>
+            <ul>
+                <li><a href="dashboard.html"><span class="ico" aria-hidden="true">dashboard</span>Dashboard</a></li>
+                <li><a href="pengumpulan.html"><span class="ico" aria-hidden="true">local_shipping</span>Pengumpulan</a></li>
+                <li><a href="pemilahan.html"><span class="ico" aria-hidden="true">scale</span>Pemilahan</a></li>
+                <li><a href="transaksi.html"><span class="ico" aria-hidden="true">receipt_long</span>Transaksi</a></li>
+                <li><a href="master-data.html" aria-current="page"><span class="ico" aria-hidden="true">category</span>Kategori Sampah</a></li>
+                <li><a href="laporan.html"><span class="ico" aria-hidden="true">monitoring</span>Laporan</a></li>
+            </ul>
+        </nav>
+        <p class="app-side__status"><span class="app-side__dot" aria-hidden="true"></span>Sistem operasional<br><small>Data simulasi 4–10 Nov 2026</small></p>
+    </aside>
+
+    <div class="app-body">
+        <!-- Top bar -->
+        <header class="app-top">
+            <div>
+                <p class="app-top__crumb">Campus Waste Management</p>
+                <p class="app-top__title">Master Data</p>
+            </div>
+            <div class="app-user">
+                <span class="app-user__avatar" aria-hidden="true">AD</span>
+                <span class="app-user__name">Administrator</span>
+                <a class="app-user__out" href="login.html#keluar">Keluar</a>
+            </div>
+        </header>
+
+    <main class="app-main" id="konten">
+        <div class="app-stack">
+            <header class="page-header">
+                <p class="app-eyebrow">Data referensi</p>
+                <h1>Master Data</h1>
+                <p>Data acuan untuk pengumpulan, pemilahan, dan transaksi. Tombol Ubah/Hapus baru berfungsi di Project IV.</p>
+            </header>
+
+            <nav aria-label="Jenis master data">
+                <ul class="tabs">
+                    <li><a href="#sumber">Sumber Sampah</a></li>
+                    <li><a href="#material">Kategori &amp; Material</a></li>
+                    <li><a href="#tps">TPS</a></li>
+                    <li><a href="#vendor">Vendor</a></li>
+                    <li><a href="#harga">Harga Material</a></li>
+                </ul>
+            </nav>
+
+            <!-- 1. Waste Source -->
+            <section class="card data-section" id="sumber" aria-labelledby="judul-sumber">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Asal timbulan</p>
+                        <h2 id="judul-sumber">Sumber Sampah</h2>
+                    </div>
+                    <span class="app-pill">3 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>3 sumber sampah</caption>
+                        <thead>
+                            <tr><th scope="col">Kode QR</th><th scope="col">Nama</th><th scope="col">Tipe</th><th scope="col">Alamat</th><th scope="col">Kontak</th><th scope="col">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="mono">SRC-FRI-01</td><th scope="row">Fakultas Rekayasa Industri</th><td>Fakultas</td><td>Gedung Karang</td><td>Bpk. Hendra</td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">SRC-ASR-01</td><th scope="row">Asrama Putra Telkom University</th><td>Asrama</td><td>Komplek Asrama Blok A</td><td>Ibu Sari</td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">SRC-KTN-01</td><th scope="row">Kantin Open Library</th><td>Kantin</td><td>Area Open Library</td><td>Bpk. Dodi</td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details>
+                    <summary>Tambah sumber sampah</summary>
+                    <form class="form" method="get" action="master-data.html#sumber">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="src-nama">Nama</label>
+                                <input type="text" id="src-nama" name="nama" maxlength="80" required>
+                            </div>
+                            <div class="field">
+                                <label for="src-tipe">Tipe</label>
+                                <select id="src-tipe" name="tipe" required>
+                                    <option value="">Pilih…</option>
+                                    <option value="FAKULTAS">Fakultas</option>
+                                    <option value="ASRAMA">Asrama</option>
+                                    <option value="KANTIN">Kantin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="src-alamat">Alamat</label>
+                                <input type="text" id="src-alamat" name="alamat" maxlength="120">
+                            </div>
+                            <div class="field">
+                                <label for="src-kontak">Kontak / penanggung jawab</label>
+                                <input type="text" id="src-kontak" name="kontak" maxlength="80">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="src-qr">Kode QR</label>
+                            <input type="text" id="src-qr" name="kode_qr" placeholder="SRC-XXX-00" pattern="SRC-[A-Z]{3}-[0-9]{2}" required>
+                        </div>
+                        <button class="btn btn--primary" type="submit">Simpan sumber</button>
+                    </form>
+                </details>
+            </section>
+
+            <!-- 2. Waste Category / Material -->
+            <section class="card data-section" id="material" aria-labelledby="judul-material">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Jenis sampah</p>
+                        <h2 id="judul-material">Kategori &amp; Material</h2>
+                    </div>
+                    <span class="app-pill">6 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>6 material sesuai WasteType</caption>
+                        <thead>
+                            <tr><th scope="col">Kode</th><th scope="col">Nama</th><th scope="col">Kategori</th><th scope="col">Dapat didaur ulang</th><th scope="col">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="mono">MAT-ORG</td><th scope="row">Organik</th><td>ORGANIC</td><td><span class="badge badge--ok">Ya (kompos)</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">MAT-PLS</td><th scope="row">Plastik</th><td>PLASTIC</td><td><span class="badge badge--ok">Ya</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">MAT-KRT</td><th scope="row">Kertas</th><td>PAPER</td><td><span class="badge badge--ok">Ya</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">MAT-LGM</td><th scope="row">Logam</th><td>METAL</td><td><span class="badge badge--ok">Ya</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">MAT-KCA</td><th scope="row">Kaca</th><td>GLASS</td><td><span class="badge badge--ok">Ya</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">MAT-LNN</td><th scope="row">Lainnya (residu)</th><td>OTHER</td><td><span class="badge badge--bad">Tidak</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details>
+                    <summary>Tambah material</summary>
+                    <form class="form" method="get" action="master-data.html#material">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="mat-kode">Kode</label>
+                                <input type="text" id="mat-kode" name="kode" placeholder="MAT-XXX" pattern="MAT-[A-Z]{3}" required>
+                            </div>
+                            <div class="field">
+                                <label for="mat-nama">Nama</label>
+                                <input type="text" id="mat-nama" name="nama" maxlength="60" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="mat-kategori">Kategori (WasteType)</label>
+                            <select id="mat-kategori" name="kategori" required>
+                                <option value="">Pilih…</option>
+                                <option value="ORGANIC">Organik</option>
+                                <option value="PLASTIC">Plastik</option>
+                                <option value="PAPER">Kertas</option>
+                                <option value="GLASS">Kaca</option>
+                                <option value="METAL">Logam</option>
+                                <option value="HAZARDOUS">B3 (Berbahaya)</option>
+                                <option value="OTHER">Lainnya</option>
+                            </select>
+                        </div>
+                        <label class="check"><input type="checkbox" name="daur_ulang" value="1"> Dapat didaur ulang</label>
+                        <button class="btn btn--primary" type="submit">Simpan material</button>
+                    </form>
+                </details>
+            </section>
+
+            <!-- 3. Collection Point -->
+            <section class="card data-section" id="tps" aria-labelledby="judul-tps">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Titik kumpul</p>
+                        <h2 id="judul-tps">TPS (Collection Point)</h2>
+                    </div>
+                    <span class="app-pill">4 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>3 TPS aktif, 1 nonaktif</caption>
+                        <thead>
+                            <tr><th scope="col">Kode QR</th><th scope="col">Nama</th><th scope="col">Lokasi</th><th scope="col" class="num">Kapasitas (kg)</th><th scope="col" class="num">Muatan (kg)</th><th scope="col">Status</th><th scope="col">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="mono">TPS-SLT-01</td><th scope="row">TPS Selatan</th><td>Dekat Asrama</td><td class="num">400</td><td class="num">250</td><td><span class="badge badge--ok">Aktif</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">TPS-KTN-01</td><th scope="row">TPS Kantin</th><td>Samping Open Library</td><td class="num">300</td><td class="num">180</td><td><span class="badge badge--ok">Aktif</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">TPS-UTR-01</td><th scope="row">TPS Utara</th><td>Belakang Gedung Karang</td><td class="num">500</td><td class="num">120</td><td><span class="badge badge--ok">Aktif</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><td class="mono">TPS-BRT-01</td><th scope="row">TPS Barat</th><td>Parkiran Gedung Selaru</td><td class="num">200</td><td class="num">0</td><td><span class="badge badge--bad">Nonaktif</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details>
+                    <summary>Tambah TPS</summary>
+                    <form class="form" method="get" action="master-data.html#tps">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="tps-nama">Nama</label>
+                                <input type="text" id="tps-nama" name="nama" maxlength="60" required>
+                            </div>
+                            <div class="field">
+                                <label for="tps-lokasi">Lokasi</label>
+                                <input type="text" id="tps-lokasi" name="lokasi" maxlength="120" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="tps-kapasitas">Kapasitas (kg)</label>
+                                <input type="number" id="tps-kapasitas" name="kapasitas" min="1" step="1" inputmode="numeric" required>
+                            </div>
+                            <div class="field">
+                                <label for="tps-qr">Kode QR</label>
+                                <input type="text" id="tps-qr" name="kode_qr" placeholder="TPS-XXX-00" pattern="TPS-[A-Z]{3}-[0-9]{2}" required>
+                            </div>
+                        </div>
+                        <label class="check"><input type="checkbox" name="aktif" value="1" checked> TPS aktif</label>
+                        <button class="btn btn--primary" type="submit">Simpan TPS</button>
+                    </form>
+                </details>
+            </section>
+
+            <!-- 4. Vendor -->
+            <section class="card data-section" id="vendor" aria-labelledby="judul-vendor">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Mitra daur ulang</p>
+                        <h2 id="judul-vendor">Vendor</h2>
+                    </div>
+                    <span class="app-pill">2 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>2 vendor berizin</caption>
+                        <thead>
+                            <tr><th scope="col">Nama</th><th scope="col">Tipe</th><th scope="col">Kontak</th><th scope="col">Izin</th><th scope="col">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Karang Taruna Desa Sukapura</th><td>Pengecer</td><td>0812-0000-1111</td><td><span class="badge badge--ok">Berizin</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><th scope="row">PT Daur Ulang Bandung</th><td>Pabrik Daur Ulang</td><td>cs@dub.co.id</td><td><span class="badge badge--ok">Berizin</span></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details>
+                    <summary>Tambah vendor</summary>
+                    <form class="form" method="get" action="master-data.html#vendor">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="vdr-nama">Nama</label>
+                                <input type="text" id="vdr-nama" name="nama" maxlength="80" required>
+                            </div>
+                            <div class="field">
+                                <label for="vdr-kontak">Kontak</label>
+                                <input type="text" id="vdr-kontak" name="kontak" maxlength="80" placeholder="No. HP atau email">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="vdr-tipe">Tipe</label>
+                            <select id="vdr-tipe" name="tipe" required>
+                                <option value="">Pilih…</option>
+                                <option value="PENGECER">Pengecer</option>
+                                <option value="PABRIK_DAUR_ULANG">Pabrik Daur Ulang</option>
+                            </select>
+                        </div>
+                        <label class="check"><input type="checkbox" name="berizin" value="1"> Vendor sudah berizin</label>
+                        <button class="btn btn--primary" type="submit">Simpan vendor</button>
+                    </form>
+                </details>
+            </section>
+
+            <!-- 5. Material Price -->
+            <section class="card data-section" id="harga" aria-labelledby="judul-harga">
+                <header class="app-card__head">
+                    <div>
+                        <p class="lp-eyebrow lp-eyebrow--plain">Harga acuan</p>
+                        <h2 id="judul-harga">Harga Material</h2>
+                    </div>
+                    <span class="app-pill">5 data</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <caption>Harga acuan per kg (asumsi simulasi)</caption>
+                        <thead>
+                            <tr><th scope="col">Material</th><th scope="col" class="num">Harga/kg (Rp)</th><th scope="col">Berlaku mulai</th><th scope="col">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Logam</th><td class="num">10.000</td><td><time datetime="2026-11-01">01/11/2026</time></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><th scope="row">Plastik</th><td class="num">3.500</td><td><time datetime="2026-11-01">01/11/2026</time></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><th scope="row">Kertas</th><td class="num">1.500</td><td><time datetime="2026-11-01">01/11/2026</time></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><th scope="row">Kaca</th><td class="num">500</td><td><time datetime="2026-11-01">01/11/2026</time></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                            <tr><th scope="row">Organik (kompos)</th><td class="num">300</td><td><time datetime="2026-11-01">01/11/2026</time></td>
+                                <td><div class="actions"><button class="btn btn--sm" type="button">Ubah</button><button class="btn btn--sm btn--danger" type="button">Hapus</button></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details>
+                    <summary>Tambah harga material</summary>
+                    <form class="form" method="get" action="master-data.html#harga">
+                        <div class="field">
+                            <label for="hrg-material">Material</label>
+                            <select id="hrg-material" name="material" required>
+                                <option value="">Pilih…</option>
+                                <option value="MAT-ORG">Organik</option>
+                                <option value="MAT-PLS">Plastik</option>
+                                <option value="MAT-KRT">Kertas</option>
+                                <option value="MAT-LGM">Logam</option>
+                                <option value="MAT-KCA">Kaca</option>
+                            </select>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="hrg-harga">Harga per kg (Rp)</label>
+                                <input type="number" id="hrg-harga" name="harga" min="0" step="50" inputmode="numeric" required>
+                            </div>
+                            <div class="field">
+                                <label for="hrg-mulai">Berlaku mulai</label>
+                                <input type="date" id="hrg-mulai" name="berlaku_mulai" required>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" type="submit">Simpan harga</button>
+                    </form>
+                </details>
+            </section>
+        </div>
+    </main>
+
+        <footer class="app-foot">
+            <p>CampusWaste — Kelompok 4 · Prototipe statis Progress III · Data dummy 4–10 Nov 2026 (asumsi simulasi)</p>
+        </footer>
+    </div>
+</body>
+</html>
