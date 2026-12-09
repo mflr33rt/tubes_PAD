@@ -42,12 +42,39 @@ Teknik Industri dihitung langsung dari database.
 
 | Komponen | Versi |
 |---|---|
-| PHP | **8.3 atau lebih baru** (Laravel 13), ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo` |
-| Database | MySQL / MariaDB bawaan XAMPP |
+| PHP | **8.3 atau lebih baru** (Laravel 13). Sudah dites dengan PHP 8.3.37 di XAMPP. Ekstensi: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `zip`, `intl` |
+| Web server & database | Apache + MySQL/MariaDB bawaan XAMPP |
 | Composer | 2.x |
 
-> XAMPP versi lama membawa PHP 8.2 yang **tidak cukup** untuk Laravel 13. Pakai XAMPP dengan PHP ≥ 8.3,
-> atau tetap pakai MySQL dari XAMPP dan jalankan aplikasinya dengan PHP 8.3+ (mis. Laravel Herd / PHP terpisah).
+> **Penting:** installer XAMPP resmi membawa **PHP 8.2**, sedangkan Laravel 13 butuh **PHP ≥ 8.3**.
+> Cek dengan `C:\xampp\php\php.exe -v`. Kalau masih 8.2, ganti PHP di XAMPP dulu (±5 menit) seperti di bawah.
+> Apache, MySQL, dan phpMyAdmin XAMPP tetap dipakai seperti biasa.
+
+### Mengganti PHP XAMPP ke 8.3 (sekali saja per laptop)
+
+1. Matikan **Apache** di XAMPP Control Panel.
+2. Download **PHP 8.3 Thread Safe x64** dari <https://windows.php.net/download/>
+   (file `php-8.3.xx-Win32-vs16-x64.zip`, **bukan** yang *Non Thread Safe*).
+3. Ganti nama folder `C:\xampp\php` menjadi `C:\xampp\php82-backup` (cadangan, bisa dikembalikan kapan saja).
+4. Buat folder baru `C:\xampp\php`, lalu ekstrak isi zip ke sana.
+5. Salin dari `C:\xampp\php82-backup` ke `C:\xampp\php`:
+   - file `php.ini`
+   - folder `PEAR`, `logs`, `tmp`, dan isi folder `extras` yang belum ada (terutama `browscap.ini`)
+6. Buka `C:\xampp\php\php.ini`, pastikan baris berikut **tidak** diawali `;`:
+   ```ini
+   extension=curl
+   extension=fileinfo
+   extension=intl
+   extension=mbstring
+   extension=openssl        ; di XAMPP tertulis extension=php_openssl.dll, itu juga benar
+   extension=pdo_mysql
+   extension=zip
+   ```
+   Opsional: ubah `date.timezone=Europe/Berlin` menjadi `date.timezone=Asia/Jakarta`.
+7. Cek di terminal: `C:\xampp\php\php.exe -v` harus menampilkan **PHP 8.3.x** tanpa warning.
+8. Nyalakan lagi Apache. Buka <http://localhost/phpmyadmin> untuk memastikan semuanya normal.
+
+Kalau ada masalah: matikan Apache, hapus `C:\xampp\php`, lalu ganti nama `php82-backup` kembali menjadi `php`.
 
 ## Instalasi (XAMPP)
 
@@ -60,6 +87,8 @@ Teknik Industri dihitung langsung dari database.
    ```bash
    composer install
    ```
+   Pakai PHP XAMPP kalau `php` belum ada di PATH: `C:\xampp\php\php.exe composer.phar install`
+   (dan `C:\xampp\php\php.exe artisan ...` untuk perintah `php artisan` di bawah).
 3. **Siapkan `.env`**
    ```bash
    cp .env.example .env
@@ -77,7 +106,8 @@ Teknik Industri dihitung langsung dari database.
    php artisan serve
    ```
    Buka <http://localhost:8000>.
-   Alternatif lewat Apache XAMPP (PHP ≥ 8.3): taruh folder di `htdocs`, buka `http://localhost/tubes_PAD/public`.
+   Alternatif lewat **Apache XAMPP**: taruh (atau clone) folder `tubes_PAD` di `C:\xampp\htdocs`, nyalakan Apache,
+   lalu buka <http://localhost/tubes_PAD/public>.
 
 ### Akun demo
 
