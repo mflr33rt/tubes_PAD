@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/** Sumber sampah: fakultas, asrama, kantin. */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sources', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 100)->unique();
+            $table->enum('type', ['FAKULTAS', 'ASRAMA', 'KANTIN']);
+            $table->string('location', 150);
+            $table->string('contact_person', 100)->nullable();
+            $table->boolean('active')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sources');
+    }
+};
