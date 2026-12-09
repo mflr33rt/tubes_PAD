@@ -24,3 +24,11 @@ if (! function_exists('rp')) {
         return 'Rp '.number_format((float) $value, 0, ',', '.');
     }
 }
+
+if (! function_exists('num')) {
+    /** Angka tanpa satuan, mis. untuk KPI yang satuannya ditulis terpisah. */
+    function num(?float $value, int $decimals = 1): string
+    {
+        return number_format((float) $value, $decimals, ',', '.');
+    }
+}

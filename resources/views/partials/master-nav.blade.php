@@ -1,6 +1,7 @@
-<nav class="subnav" aria-label="Jenis master data">
-    <a href="{{ route('sources.index') }}" @if (request()->routeIs('sources.*')) aria-current="page" @endif>Sumber</a>
-    <a href="{{ route('points.index') }}" @if (request()->routeIs('points.*')) aria-current="page" @endif>TPS</a>
-    <a href="{{ route('categories.index') }}" @if (request()->routeIs('categories.*')) aria-current="page" @endif>Kategori Sampah</a>
-    <a href="{{ route('vendors.index') }}" @if (request()->routeIs('vendors.*')) aria-current="page" @endif>Vendor</a>
+<nav aria-label="Jenis master data">
+    <ul class="tabs">
+        @foreach ([['sources', 'Sumber Sampah', 'apartment'], ['points', 'TPS', 'delete'], ['categories', 'Kategori & Harga', 'category'], ['vendors', 'Vendor', 'storefront']] as [$r, $label, $icon])
+            <li><a href="{{ route($r.'.index') }}" @if (request()->routeIs($r.'.*')) aria-current="page" @endif><span class="ico" aria-hidden="true">{{ $icon }}</span>{{ $label }}</a></li>
+        @endforeach
+    </ul>
 </nav>

@@ -1,8 +1,8 @@
 @extends('layouts.app', ['title' => $point->exists ? 'Ubah TPS' : 'Tambah TPS'])
 
 @section('content')
-<header class="page-header"><div><h1>{{ $point->exists ? "Ubah TPS: {$point->name}" : 'Tambah TPS' }}</h1></div></header>
-<section class="card">
+<header class="page-header"><div><p class="app-eyebrow">Master data</p><h1>{{ $point->exists ? "Ubah TPS: {$point->name}" : 'Tambah TPS' }}</h1></div></header>
+<section class="card card--form">
     <form class="form" method="post" novalidate action="{{ $point->exists ? route('points.update', $point) : route('points.store') }}">
         @csrf
         @if ($point->exists) @method('PUT') @endif
@@ -20,12 +20,12 @@
             <div class="field @error('capacity_kg') has-error @enderror">
                 <label for="capacity_kg">Kapasitas (kg)</label>
                 <input type="number" id="capacity_kg" name="capacity_kg" step="0.01" min="0.01" required value="{{ old('capacity_kg', $point->capacity_kg) }}">
-                @if ($point->exists)<span class="hint">Muatan saat ini {{ kg($point->currentLoadKg()) }}.</span>@endif
+                @if ($point->exists)<span class="field__hint">Muatan saat ini {{ kg($point->currentLoadKg()) }}.</span>@endif
                 @include('partials.field-error', ['name' => 'capacity_kg'])
             </div>
         </div>
-        <label class="checkbox"><input type="checkbox" name="active" value="1" @checked(old('active', $point->active))> Aktif (bisa menerima pengumpulan)</label>
-        <div class="form-actions">
+        <label class="check"><input type="checkbox" name="active" value="1" @checked(old('active', $point->active))> Aktif (bisa menerima pengumpulan)</label>
+        <div class="btn-row">
             <button class="btn btn--primary" type="submit">Simpan</button>
             <a class="btn" href="{{ route('points.index') }}">Batal</a>
         </div>

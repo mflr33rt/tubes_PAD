@@ -3,7 +3,7 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>Transaksi Ekonomi Sirkular</h1>
+        <p class="app-eyebrow">Ekonomi sirkular · Transaksi</p><h1>Transaksi Ekonomi Sirkular</h1>
         <p>Penjualan material terpilah ke vendor berizin. <span class="formula">Economic Recovery = Σ berat × harga satuan (jual)</span></p>
     </div>
     @can('transaction.manage')
@@ -12,7 +12,7 @@
 </header>
 
 <section class="card">
-    <form class="toolbar" method="get" action="{{ route('transactions.index') }}">
+    <form class="filter" method="get" action="{{ route('transactions.index') }}">
         <div class="field">
             <label for="f-vendor">Vendor</label>
             <select id="f-vendor" name="vendor">
@@ -33,7 +33,7 @@
         </div>
         <div class="field"><label for="f-from">Dari</label><input type="date" id="f-from" name="from" value="{{ $filters['from'] ?? '' }}"></div>
         <div class="field"><label for="f-to">Sampai</label><input type="date" id="f-to" name="to" value="{{ $filters['to'] ?? '' }}"></div>
-        <div class="actions">
+        <div class="btn-row">
             <button class="btn" type="submit">Terapkan</button>
             <a class="btn" href="{{ route('transactions.index') }}">Reset</a>
         </div>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MasterData\CollectionPointController;
 use App\Http\Controllers\MasterData\SourceController;
 use App\Http\Controllers\MasterData\VendorController;
@@ -11,6 +12,8 @@ use App\Http\Controllers\SortingController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WasteCollectionController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/beranda', HomeController::class)->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

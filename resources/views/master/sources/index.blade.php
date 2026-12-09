@@ -2,15 +2,15 @@
 
 @section('content')
 <header class="page-header">
-    <div><h1>Master Data</h1><p>Sumber sampah kampus.</p></div>
+    <div><p class="app-eyebrow">Master data</p><h1>Master Data</h1><p>Sumber sampah kampus.</p></div>
     @can('masterdata.manage')<a class="btn btn--primary" href="{{ route('sources.create') }}">+ Tambah sumber</a>@endcan
 </header>
 @include('partials.master-nav')
 
 <section class="card">
-    <form class="toolbar" method="get" action="{{ route('sources.index') }}" role="search">
+    <form class="filter" method="get" action="{{ route('sources.index') }}" role="search">
         <div class="field"><label for="q">Cari nama / lokasi</label><input type="search" id="q" name="q" value="{{ $search }}"></div>
-        <div class="actions"><button class="btn" type="submit">Cari</button></div>
+        <div class="btn-row"><button class="btn" type="submit">Cari</button></div>
     </form>
     <div class="table-wrap">
         <table>

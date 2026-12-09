@@ -3,7 +3,7 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>Pemilahan Sampah</h1>
+        <p class="app-eyebrow">Operasional · Pemilahan</p><h1>Pemilahan Sampah</h1>
         <p>Hasil pemilahan di TPS. <span class="formula">Recovery Rate = terpilah ÷ (terpilah + residu) × 100</span></p>
     </div>
     @can('sorting.manage')
@@ -12,7 +12,7 @@
 </header>
 
 <section class="card">
-    <form class="toolbar" method="get" action="{{ route('sortings.index') }}">
+    <form class="filter" method="get" action="{{ route('sortings.index') }}">
         <div class="field">
             <label for="f-point">TPS</label>
             <select id="f-point" name="point">
@@ -24,7 +24,7 @@
         </div>
         <div class="field"><label for="f-from">Dari</label><input type="date" id="f-from" name="from" value="{{ $filters['from'] ?? '' }}"></div>
         <div class="field"><label for="f-to">Sampai</label><input type="date" id="f-to" name="to" value="{{ $filters['to'] ?? '' }}"></div>
-        <div class="actions">
+        <div class="btn-row">
             <button class="btn" type="submit">Terapkan</button>
             <a class="btn" href="{{ route('sortings.index') }}">Reset</a>
         </div>

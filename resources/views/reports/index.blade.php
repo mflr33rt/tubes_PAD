@@ -3,18 +3,18 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>Laporan Kinerja Pengelolaan Sampah</h1>
+        <p class="app-eyebrow">Laporan &amp; evaluasi</p><h1>Laporan Kinerja Pengelolaan Sampah</h1>
         <p>Periode {{ $from->translatedFormat('d M Y') }} – {{ $to->translatedFormat('d M Y') }}</p>
     </div>
-    <div class="form-actions no-print">
+    <div class="btn-row no-print">
         <a class="btn" href="{{ route('reports.export', request()->query()) }}">Ekspor CSV</a>
         <button class="btn" type="button" data-print>Cetak</button>
     </div>
 </header>
 
-<div class="stack">
+<div class="app-stack">
     <section class="card no-print">
-        <form class="toolbar" method="get" action="{{ route('reports.index') }}">
+        <form class="filter" method="get" action="{{ route('reports.index') }}">
             <div class="field @error('period') has-error @enderror">
                 <label for="period">Periode</label>
                 <select id="period" name="period">
@@ -33,22 +33,22 @@
                 <input type="date" id="to" name="to" value="{{ request('to') }}">
                 @include('partials.field-error', ['name' => 'to'])
             </div>
-            <div class="actions"><button class="btn btn--primary" type="submit">Tampilkan</button></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Tampilkan</button></div>
         </form>
     </section>
 
     <section aria-labelledby="judul-kpi">
         <h2 id="judul-kpi" class="visually-hidden">Indikator</h2>
-        <div class="grid">
-            <article class="card metric metric--blue"><p class="label">Total Terkumpul</p><p class="value">{{ kg($metrics->totalCollectedKg(), 1) }}</p></article>
-            <article class="card metric metric--green"><p class="label">Recovery Rate</p><p class="value">{{ pct($metrics->recoveryRate(), 2) }}</p><p class="note formula">terpilah ÷ (terpilah + residu)</p></article>
-            <article class="card metric metric--green"><p class="label">Waste Diversion Rate</p><p class="value">{{ pct($metrics->wasteDiversionRate(), 2) }}</p><p class="note formula">non-residu ÷ total terkumpul</p></article>
-            <article class="card metric metric--green"><p class="label">Economic Recovery</p><p class="value">{{ rp($metrics->economicRecovery()) }}</p><p class="note formula">Σ berat × harga jual</p></article>
+        <div class="lp-kpis">
+            <article class="lp-kpi"><header class="lp-kpi__head"><h3>Total terkumpul</h3><span class="lp-kpi__icon app-tone--green ico" aria-hidden="true">inventory_2</span></header><p class="lp-kpi__value">{{ num($metrics->totalCollectedKg(), 1) }} <small>kg</small></p><p class="lp-kpi__note formula">Σ berat pengumpulan</p></article>
+            <article class="lp-kpi"><header class="lp-kpi__head"><h3>Recovery rate</h3><span class="lp-kpi__icon app-tone--violet ico" aria-hidden="true">recycling</span></header><p class="lp-kpi__value">{{ num($metrics->recoveryRate(), 2) }} <small>%</small></p><p class="lp-kpi__note formula">terpilah ÷ (terpilah + residu)</p></article>
+            <article class="lp-kpi"><header class="lp-kpi__head"><h3>Waste diversion rate</h3><span class="lp-kpi__icon app-tone--blue ico" aria-hidden="true">eco</span></header><p class="lp-kpi__value">{{ num($metrics->wasteDiversionRate(), 2) }} <small>%</small></p><p class="lp-kpi__note formula">non-residu ÷ total terkumpul</p><meter class="lp-kpi__meter" min="0" max="100" value="{{ $metrics->wasteDiversionRate() }}">{{ pct($metrics->wasteDiversionRate()) }}</meter></article>
+            <article class="lp-kpi"><header class="lp-kpi__head"><h3>Economic recovery</h3><span class="lp-kpi__icon app-tone--orange ico" aria-hidden="true">payments</span></header><p class="lp-kpi__value">{{ rp($metrics->economicRecovery()) }}</p><p class="lp-kpi__note formula">Σ berat × harga jual</p></article>
         </div>
     </section>
 
     <section class="card" aria-labelledby="judul-kategori">
-        <header><h2 id="judul-kategori">Rekap per Kategori</h2></header>
+        <header class="app-card__head"><div><p class="lp-eyebrow lp-eyebrow--plain">Terkumpul · terpilah · terjual</p><h2 id="judul-kategori">Rekap per Kategori</h2></div><span class="app-chip app-tone--green ico" aria-hidden="true">category</span></header>
         <div class="table-wrap">
             <table>
                 <caption class="visually-hidden">Rekap per kategori sampah</caption>
@@ -88,7 +88,7 @@
     </section>
 
     <section class="card" aria-labelledby="judul-sumber">
-        <header><h2 id="judul-sumber">Sampah per Sumber</h2></header>
+        <header class="app-card__head"><div><p class="lp-eyebrow lp-eyebrow--plain">Timbulan per sumber</p><h2 id="judul-sumber">Sampah per Sumber</h2></div><span class="app-chip app-tone--blue ico" aria-hidden="true">apartment</span></header>
         <div class="table-wrap">
             <table>
                 <caption class="visually-hidden">Total sampah per sumber</caption>

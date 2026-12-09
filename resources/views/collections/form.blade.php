@@ -3,12 +3,12 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>{{ $collection->exists ? "Ubah Pengumpulan #{$collection->id}" : 'Catat Pengumpulan' }}</h1>
+        <p class="app-eyebrow">Operasional · Pengumpulan</p><h1>{{ $collection->exists ? "Ubah Pengumpulan #{$collection->id}" : 'Catat Pengumpulan' }}</h1>
         <p>Berat harus lebih dari 0 kg dan tidak melebihi sisa kapasitas TPS.</p>
     </div>
 </header>
 
-<section class="card">
+<section class="card card--form">
     <form class="form" method="post" novalidate
           action="{{ $collection->exists ? route('collections.update', $collection) : route('collections.store') }}">
         @csrf
@@ -65,12 +65,12 @@
         </div>
 
         <div class="field @error('note') has-error @enderror">
-            <label for="note">Catatan <span class="hint">(opsional)</span></label>
+            <label for="note">Catatan <span class="field__hint">(opsional)</span></label>
             <textarea id="note" name="note" maxlength="255">{{ old('note', $collection->note) }}</textarea>
             @include('partials.field-error', ['name' => 'note'])
         </div>
 
-        <div class="form-actions">
+        <div class="btn-row">
             <button class="btn btn--primary" type="submit">Simpan</button>
             <a class="btn" href="{{ route('collections.index') }}">Batal</a>
         </div>

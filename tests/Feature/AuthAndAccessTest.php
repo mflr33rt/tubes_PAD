@@ -52,3 +52,7 @@ it('menolak aksi hapus dari peran yang hanya boleh melihat', function () {
     $this->actingAs($auditor)->delete('/transaksi/1')->assertForbidden();
     $this->assertDatabaseHas('transactions', ['id' => 1]);
 });
+
+it('menampilkan beranda publik tanpa login', function () {
+    $this->get('/beranda')->assertOk()->assertSee('Operasional kampus yang lebih')->assertSee(route('login'), false);
+});

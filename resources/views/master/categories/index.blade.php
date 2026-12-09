@@ -2,7 +2,7 @@
 
 @section('content')
 <header class="page-header">
-    <div><h1>Master Data</h1><p>Kategori sampah dan harga default per kg.</p></div>
+    <div><p class="app-eyebrow">Master data</p><h1>Master Data</h1><p>Kategori sampah dan harga default per kg.</p></div>
     @can('masterdata.manage')<a class="btn btn--primary" href="{{ route('categories.create') }}">+ Tambah kategori</a>@endcan
 </header>
 @include('partials.master-nav')

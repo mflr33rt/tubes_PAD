@@ -29,7 +29,7 @@ Teknik Industri dihitung langsung dari database.
 ├── resources/views/          Blade: layout, dashboard, form & tabel tiap modul
 ├── public/css/app.css        Satu stylesheet (lanjutan desain Project III)
 ├── routes/web.php            Semua route + middleware hak akses
-├── tests/Feature/            24 pengujian otomatis (Pest)
+├── tests/Feature/            25 pengujian otomatis (Pest)
 ├── docs/
 │   ├── project-1-oop/        Project I  — Penerapan OOP (PHP native)
 │   ├── project-2-mvc/        Project II — Pola desain MVC (PHP native)
@@ -107,7 +107,7 @@ Kalau ada masalah: matikan Apache, hapus `C:\xampp\php`, lalu ganti nama `php82-
    ```
    Buka <http://localhost:8000>.
    Alternatif lewat **Apache XAMPP**: taruh (atau clone) folder `tubes_PAD` di `C:\xampp\htdocs`, nyalakan Apache,
-   lalu buka <http://localhost/tubes_PAD/public>.
+   lalu buka <http://localhost/tubes_PAD/public> (beranda publik ada di `/beranda`, gaya tampilannya sama dengan Project III di Vercel).
 
 ### Akun demo
 
@@ -157,7 +157,7 @@ Akses di luar hak peran → halaman **403**.
 php artisan test
 ```
 
-24 pengujian di `tests/Feature` dan `tests/Unit` (memakai SQLite in-memory, tidak menyentuh database XAMPP), mencakup:
+25 pengujian di `tests/Feature` dan `tests/Unit` (memakai SQLite in-memory, tidak menyentuh database XAMPP), mencakup:
 login & akun nonaktif, percobaan SQL injection di login, hak akses 5 peran (403), CRUD tiap modul,
 validasi berat/kapasitas/vendor/B3, penolakan hapus data berelasi, anti-XSS, dan kebenaran rumus laporan.
 

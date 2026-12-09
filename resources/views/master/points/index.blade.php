@@ -2,7 +2,7 @@
 
 @section('content')
 <header class="page-header">
-    <div><h1>Master Data</h1><p>TPS dan utilisasinya. <span class="formula">Utilisasi = muatan ÷ kapasitas × 100</span></p></div>
+    <div><p class="app-eyebrow">Master data</p><h1>Master Data</h1><p>TPS dan utilisasinya. <span class="formula">Utilisasi = muatan ÷ kapasitas × 100</span></p></div>
     @can('masterdata.manage')<a class="btn btn--primary" href="{{ route('points.create') }}">+ Tambah TPS</a>@endcan
 </header>
 @include('partials.master-nav')

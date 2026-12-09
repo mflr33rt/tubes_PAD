@@ -1,8 +1,8 @@
 @extends('layouts.app', ['title' => $source->exists ? 'Ubah Sumber' : 'Tambah Sumber'])
 
 @section('content')
-<header class="page-header"><div><h1>{{ $source->exists ? "Ubah Sumber: {$source->name}" : 'Tambah Sumber' }}</h1></div></header>
-<section class="card">
+<header class="page-header"><div><p class="app-eyebrow">Master data</p><h1>{{ $source->exists ? "Ubah Sumber: {$source->name}" : 'Tambah Sumber' }}</h1></div></header>
+<section class="card card--form">
     <form class="form" method="post" novalidate action="{{ $source->exists ? route('sources.update', $source) : route('sources.store') }}">
         @csrf
         @if ($source->exists) @method('PUT') @endif
@@ -30,13 +30,13 @@
                 @include('partials.field-error', ['name' => 'location'])
             </div>
             <div class="field @error('contact_person') has-error @enderror">
-                <label for="contact_person">Penanggung jawab <span class="hint">(opsional)</span></label>
+                <label for="contact_person">Penanggung jawab <span class="field__hint">(opsional)</span></label>
                 <input type="text" id="contact_person" name="contact_person" maxlength="100" value="{{ old('contact_person', $source->contact_person) }}">
                 @include('partials.field-error', ['name' => 'contact_person'])
             </div>
         </div>
-        <label class="checkbox"><input type="checkbox" name="active" value="1" @checked(old('active', $source->active))> Aktif (bisa dipilih saat pengumpulan)</label>
-        <div class="form-actions">
+        <label class="check"><input type="checkbox" name="active" value="1" @checked(old('active', $source->active))> Aktif (bisa dipilih saat pengumpulan)</label>
+        <div class="btn-row">
             <button class="btn btn--primary" type="submit">Simpan</button>
             <a class="btn" href="{{ route('sources.index') }}">Batal</a>
         </div>

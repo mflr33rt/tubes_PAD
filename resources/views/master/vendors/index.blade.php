@@ -2,7 +2,7 @@
 
 @section('content')
 <header class="page-header">
-    <div><h1>Master Data</h1><p>Mitra ekonomi sirkular. Hanya vendor berizin yang bisa bertransaksi.</p></div>
+    <div><p class="app-eyebrow">Master data</p><h1>Master Data</h1><p>Mitra ekonomi sirkular. Hanya vendor berizin yang bisa bertransaksi.</p></div>
     @can('masterdata.manage')<a class="btn btn--primary" href="{{ route('vendors.create') }}">+ Tambah vendor</a>@endcan
 </header>
 @include('partials.master-nav')

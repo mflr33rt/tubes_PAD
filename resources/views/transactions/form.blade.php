@@ -3,12 +3,12 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>{{ $transaction->exists ? "Ubah Transaksi #{$transaction->id}" : 'Catat Transaksi' }}</h1>
+        <p class="app-eyebrow">Ekonomi sirkular · Transaksi</p><h1>{{ $transaction->exists ? "Ubah Transaksi #{$transaction->id}" : 'Catat Transaksi' }}</h1>
         <p>Hanya vendor berizin yang bisa bertransaksi. Limbah B3 tidak boleh diperjualbelikan.</p>
     </div>
 </header>
 
-<section class="card">
+<section class="card card--form">
     <form class="form" method="post" novalidate
           action="{{ $transaction->exists ? route('transactions.update', $transaction) : route('transactions.store') }}">
         @csrf
@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <div class="form-actions">
+        <div class="btn-row">
             <button class="btn btn--primary" type="submit">Simpan</button>
             <a class="btn" href="{{ route('transactions.index') }}">Batal</a>
         </div>

@@ -3,7 +3,7 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>Pengumpulan Sampah</h1>
+        <p class="app-eyebrow">Operasional · Pengumpulan</p><h1>Pengumpulan Sampah</h1>
         <p>Catatan sampah yang diangkut dari sumber ke TPS.</p>
     </div>
     @can('collection.manage')
@@ -12,7 +12,7 @@
 </header>
 
 <section class="card">
-    <form class="toolbar" method="get" action="{{ route('collections.index') }}">
+    <form class="filter" method="get" action="{{ route('collections.index') }}">
         <div class="field">
             <label for="f-point">TPS</label>
             <select id="f-point" name="point">
@@ -33,7 +33,7 @@
         </div>
         <div class="field"><label for="f-from">Dari</label><input type="date" id="f-from" name="from" value="{{ $filters['from'] ?? '' }}"></div>
         <div class="field"><label for="f-to">Sampai</label><input type="date" id="f-to" name="to" value="{{ $filters['to'] ?? '' }}"></div>
-        <div class="actions">
+        <div class="btn-row">
             <button class="btn" type="submit">Terapkan</button>
             <a class="btn" href="{{ route('collections.index') }}">Reset</a>
         </div>

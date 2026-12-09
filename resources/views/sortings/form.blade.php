@@ -3,12 +3,12 @@
 @section('content')
 <header class="page-header">
     <div>
-        <h1>{{ $sorting->exists ? "Ubah Pemilahan #{$sorting->id}" : 'Catat Pemilahan' }}</h1>
+        <p class="app-eyebrow">Operasional · Pemilahan</p><h1>{{ $sorting->exists ? "Ubah Pemilahan #{$sorting->id}" : 'Catat Pemilahan' }}</h1>
         <p>Total terpilah + residu harus lebih dari 0 kg dan tidak melebihi muatan TPS saat ini.</p>
     </div>
 </header>
 
-<section class="card">
+<section class="card card--form">
     <form class="form" method="post" novalidate
           action="{{ $sorting->exists ? route('sortings.update', $sorting) : route('sortings.store') }}">
         @csrf
@@ -43,13 +43,13 @@
             <div class="field @error('sorted_kg') has-error @enderror">
                 <label for="sorted_kg">Berat terpilah (kg)</label>
                 <input type="number" id="sorted_kg" name="sorted_kg" step="0.01" min="0" required value="{{ old('sorted_kg', $sorting->sorted_kg) }}">
-                <span class="hint">Bagian yang bisa dimanfaatkan / dijual.</span>
+                <span class="field__hint">Bagian yang bisa dimanfaatkan / dijual.</span>
                 @include('partials.field-error', ['name' => 'sorted_kg'])
             </div>
             <div class="field @error('rejected_kg') has-error @enderror">
                 <label for="rejected_kg">Berat residu (kg)</label>
                 <input type="number" id="rejected_kg" name="rejected_kg" step="0.01" min="0" required value="{{ old('rejected_kg', $sorting->rejected_kg) }}">
-                <span class="hint">Peringatan muncul bila residu &gt; 30% dari total.</span>
+                <span class="field__hint">Peringatan muncul bila residu &gt; 30% dari total.</span>
                 @include('partials.field-error', ['name' => 'rejected_kg'])
             </div>
             <div class="field @error('sorted_at') has-error @enderror">
@@ -59,7 +59,7 @@
             </div>
         </div>
 
-        <div class="form-actions">
+        <div class="btn-row">
             <button class="btn btn--primary" type="submit">Simpan</button>
             <a class="btn" href="{{ route('sortings.index') }}">Batal</a>
         </div>
