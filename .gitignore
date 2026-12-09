@@ -25,3 +25,39 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# --- Tambahan kelompok -------------------------------------------------
+# Cache & hasil generate Laravel (isi folder; file .gitignore di dalamnya tetap ter-track)
+/bootstrap/cache/*.php
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/logs/*
+!/storage/**/.gitignore
+/database/*.sqlite
+/database/*.sqlite-journal
+/.phpunit.cache/
+/coverage/
+/.php-cs-fixer.cache
+/.php_cs.cache
+
+# File AI / editor per orang (dibuat ulang dengan: php artisan boost:install)
+/.claude/
+/.mcp.json
+/CLAUDE.md
+/AGENTS.md
+/.cursor/
+/.windsurf/
+/.github/copilot-instructions.md
+/.junie/
+/.history/
+*.code-workspace
+
+# Sistem operasi & arsip
+desktop.ini
+ehthumbs.db
+*.zip
+*.rar
+*.tmp
+~$*
